@@ -1,7 +1,7 @@
 # CIS-350-FinalProject
 
 Project Topic: 
-- TBD
+- Earthquake Alert and Search Engine
 
 Group Members:
 - Carl Yalo
