@@ -6,3 +6,4 @@ Project Topic:
 Group Members:
 - Carl Yalo
 - Aneri Shah
+- Amadou Ba

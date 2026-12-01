@@ -21,6 +21,15 @@ public:
 
 	//getSize returns the number of earthquakes in the array 
 	int getSize() const;
+
+	// Searches for an earthquake by its unique USGS ID (returns nullptr if not found)
+    const Earthquake* searchById(const string& id) const;
+
+    // Returns all earthquakes with magnitude in [minMag, maxMag]
+    vector<Earthquake> rangeQueryByMagnitude(double minMag, double maxMag) const;
+
+    // Returns the top k highest-magnitude earthquakes
+    vector<Earthquake> getTopKMagnitudes(int k) const;
 };
 
 #endif
