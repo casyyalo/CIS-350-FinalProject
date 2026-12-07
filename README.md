@@ -1,12 +1,24 @@
-# CIS-350-FinalProject
+# Earthquake Alert and Search Engine
+> Data structures class project
+>
+A C++ project comparing how different data structures affect the storage, searching, sorting and retrieval of earthquake records.
 
-Project Topic: 
-- Earthquake Alert and Search Engine
-
-Group Members:
+**Group Members**
 - Carl Yalo
 - Aneri Shah
 - Amadou Ba
+
+## Problem Statement
+Earthquake catalogs contain thousands of earthquake records that need to be stored, searched, and retrieved efficiently. As these datasets grow, choosing the efficient data structure becomes increasingly important.
+
+**Project goal:** Evaluate how different data structures affect the efficiency of storing, searching, sorting, and retrieving earthquake records.
+
+## Dataset
+- Source: U.S. Geological Survey (USGS)
+- Format: CSV
+- Sample size: 4 batches totaling 58,919 earthquake records
+
+Each earthquake record its ID, time, magnitude, and location.
 
 # COMPILE INSTRUCTIONS
 
