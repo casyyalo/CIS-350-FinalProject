@@ -359,6 +359,10 @@ int main() {
             const Earthquake* resAVL = eqAVL.searchById(id);
             auto s6 = high_resolution_clock::now();
 
+            auto s7 = high_resolution_clock::now();
+            const Earthquake* resHeap = eqHeap.searchById(id);
+            auto s8 = high_resolution_clock::now();
+
             cout << "\n--- Search by ID Results ---" << endl;
             if (resAVL) {
                 printEarthquake(*resAVL);
@@ -368,6 +372,7 @@ int main() {
             cout << "Array Time: " << duration<double, micro>(s2 - s1).count() << " us" << endl;
             cout << "BST Time:   " << duration<double, micro>(s4 - s3).count() << " us" << endl;
             cout << "AVL Time:   " << duration<double, micro>(s6 - s5).count() << " us" << endl;
+            cout << "Heap Time:  " << duration<double, micro>(s8 - s7).count() << " us" << endl;
 
         } else if (choice == 2) {
             double minMag, maxMag;
@@ -388,11 +393,16 @@ int main() {
             vector<Earthquake> resAVL = eqAVL.rangeQueryByMagnitude(minMag, maxMag);
             auto s6 = high_resolution_clock::now();
 
+            auto s7 = high_resolution_clock::now();
+            vector<Earthquake> resHeap = eqHeap.rangeQueryByMagnitude(minMag, maxMag);
+            auto s8 = high_resolution_clock::now();
+
             cout << "\n--- Range Query [" << minMag << ", " << maxMag << "] (" << resAVL.size() << " matches) ---" << endl;
             printList(resAVL, 10);
             cout << "Array Time: " << duration<double, micro>(s2 - s1).count() << " us" << endl;
             cout << "BST Time:   " << duration<double, micro>(s4 - s3).count() << " us" << endl;
             cout << "AVL Time:   " << duration<double, micro>(s6 - s5).count() << " us" << endl;
+            cout << "Heap Time:  " << duration<double, micro>(s8 - s7).count() << " us" << endl;
 
         } else if (choice == 3) {
             int k;

@@ -43,6 +43,14 @@ public:
 	// (call only when the heap is not empty)
 	Earthquake extractMax();
 
+	// Finds an earthquake by ID, returns nullptr if not found.
+	// A heap is not ordered by ID, so this checks every earthquake: O(n)
+	const Earthquake* searchById(const string& id) const;
+
+	// Returns all earthquakes with magnitude in [minMag, maxMag] (in heap order, not sorted).
+	// A heap is only ordered by parent > child, so this checks every earthquake: O(n)
+	vector<Earthquake> rangeQueryByMagnitude(double minMag, double maxMag) const;
+
 	// Removes the earthquake with this ID; returns false if it was not found.
 	// O(n) to find it (a heap is not sorted by ID), then O(log n) to fix the heap
 	bool removeById(const string& id);

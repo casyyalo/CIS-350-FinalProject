@@ -63,6 +63,27 @@ Earthquake MaxHeap::extractMax() {
 	return top;
 }
 
+// checks every earthquake in the vector for a matching id
+const Earthquake* MaxHeap::searchById(const string& id) const {
+	for (const Earthquake& eq : heap) {
+		if (eq.id == id) {
+			return &eq;
+		}
+	}
+	return nullptr;
+}
+
+// checks every earthquake and keeps the ones inside the range
+vector<Earthquake> MaxHeap::rangeQueryByMagnitude(double minMag, double maxMag) const {
+	vector<Earthquake> results;
+	for (const Earthquake& eq : heap) {
+		if (eq.magnitude >= minMag && eq.magnitude <= maxMag) {
+			results.push_back(eq);
+		}
+	}
+	return results;
+}
+
 // moves the last node into the removed node's spot, then moves it up or down
 // (only one of heapifyUp / heapifyDown will actually move it)
 bool MaxHeap::removeById(const string& id) {
