@@ -37,6 +37,9 @@ protected:
 
 	// recursive helpers (virtual insert so AVLTree can add rebalancing)
 	virtual Node* insert(Node* node, const Earthquake& newEarthquake);
+	// (virtual remove so AVLTree can rebalance after deleting too)
+	virtual Node* remove(Node* node, const Earthquake& key, bool& removed);
+	Node* minNode(Node* node) const;
 	Node* search(Node* node, double magnitude, const string& id) const;
 	const Earthquake* searchById(Node* node, const string& id) const;
 	void rangeQuery(Node* node, double minMag, double maxMag, vector<Earthquake>& out) const;
@@ -55,6 +58,9 @@ public:
 
 	// adds an earthquake, duplicates with the same magnitude and id are ignored
 	void insertEarthquake(const Earthquake& newEarthquake);
+
+	// removes the earthquake with this magnitude and id; returns false if not found, O(h)
+	bool removeEarthquake(double magnitude, const string& id);
 
 	// number of earthquakes stored
 	int getSize() const;

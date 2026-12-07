@@ -11,6 +11,8 @@ class AVLTree : public BST {
 protected:
 	// override BST::insert to rebalance on the way back up
 	Node* insert(Node* node, const Earthquake& newEarthquake) override;
+	// override BST::remove to rebalance on the way back up
+	Node* remove(Node* node, const Earthquake& key, bool& removed) override;
 
 private:
 	int nodeHeight(Node* node) const;      // O(1) for reading the stored height

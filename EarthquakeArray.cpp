@@ -48,3 +48,14 @@ vector<Earthquake> EarthquakeArray::getTopKMagnitudes(int k) const {
     int count = min(k, static_cast<int>(sortedCopy.size()));
     return vector<Earthquake>(sortedCopy.begin(), sortedCopy.begin() + count);
 }
+
+// Removes the earthquake with this ID (everything after it shifts left by one)
+bool EarthquakeArray::removeById(const string& id) {
+    for (size_t i = 0; i < earthquakes.size(); ++i) {
+        if (earthquakes[i].id == id) {
+            earthquakes.erase(earthquakes.begin() + i);
+            return true;
+        }
+    }
+    return false;
+}

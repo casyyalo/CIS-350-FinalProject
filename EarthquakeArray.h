@@ -30,6 +30,9 @@ public:
 
     // Returns the top k highest-magnitude earthquakes
     vector<Earthquake> getTopKMagnitudes(int k) const;
+
+    // Removes the earthquake with this ID; returns false if it was not found (O(n))
+    bool removeById(const string& id);
 };
 
 #endif

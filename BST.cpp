@@ -53,6 +53,55 @@ BST::Node* BST::insert(Node* node, const Earthquake& newEarthquake) {
 	return node;
 }
 
+// remove
+
+bool BST::removeEarthquake(double magnitude, const string& id) {
+	Earthquake key;
+	key.magnitude = magnitude;
+	key.id = id;
+
+	bool removed = false;
+	root = remove(root, key, removed);
+	return removed;
+}
+
+// leftmost (smallest) node in a subtree
+BST::Node* BST::minNode(Node* node) const {
+	while (node->left != nullptr) {
+		node = node->left;
+	}
+	return node;
+}
+
+BST::Node* BST::remove(Node* node, const Earthquake& key, bool& removed) {
+	if (node == nullptr) {
+		return nullptr; // not found
+	}
+
+	if (lessThan(key, node->data)) {
+		node->left = remove(node->left, key, removed);
+	}
+	else if (lessThan(node->data, key)) {
+		node->right = remove(node->right, key, removed);
+	}
+	else if (node->left == nullptr || node->right == nullptr) {
+		// found it with 0 or 1 children: replace the node with its child
+		Node* child = (node->left != nullptr) ? node->left : node->right;
+		delete node;
+		count--;
+		removed = true;
+		return child;
+	}
+	else {
+		// found it with 2 children: copy the next-larger earthquake into this node,
+		// then delete that earthquake's old node from the right subtree
+		node->data = minNode(node->right)->data;
+		node->right = remove(node->right, node->data, removed);
+	}
+
+	return node;
+}
+
 int BST::getSize() const {
 	return count;
 }

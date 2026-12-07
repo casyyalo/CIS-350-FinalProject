@@ -73,3 +73,30 @@ AVLTree::Node* AVLTree::insert(Node* node, const Earthquake& newEarthquake) {
 	//fix the height and rotate if this node became unbalanced
 	return rebalance(node);
 }
+
+// same as BST::remove, but rebalances every node on the way back up
+AVLTree::Node* AVLTree::remove(Node* node, const Earthquake& key, bool& removed) {
+	if (node == nullptr) {
+		return nullptr;
+	}
+
+	if (lessThan(key, node->data)) {
+		node->left = remove(node->left, key, removed);
+	}
+	else if (lessThan(node->data, key)) {
+		node->right = remove(node->right, key, removed);
+	}
+	else if (node->left == nullptr || node->right == nullptr) {
+		Node* child = (node->left != nullptr) ? node->left : node->right;
+		delete node;
+		count--;
+		removed = true;
+		return child; // child subtree is already balanced
+	}
+	else {
+		node->data = minNode(node->right)->data;
+		node->right = remove(node->right, node->data, removed);
+	}
+
+	return rebalance(node);
+}
