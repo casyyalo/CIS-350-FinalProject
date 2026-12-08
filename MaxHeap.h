@@ -47,10 +47,6 @@ public:
 	// A heap is not ordered by ID, so this checks every earthquake: O(n)
 	const Earthquake* searchById(const string& id) const;
 
-	// Returns all earthquakes with exactly this magnitude (in heap order, not sorted).
-	// A heap is only ordered by parent > child, so this checks every earthquake: O(n)
-	vector<Earthquake> searchByMagnitude(double magnitude) const;
-
 	// Returns all earthquakes with magnitude in [minMag, maxMag] (in heap order, not sorted).
 	// A heap is only ordered by parent > child, so this checks every earthquake: O(n)
 	vector<Earthquake> rangeQueryByMagnitude(double minMag, double maxMag) const;

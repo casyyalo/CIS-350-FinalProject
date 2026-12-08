@@ -23,17 +23,6 @@ const Earthquake* EarthquakeArray::searchById(const string& id) const {
     return nullptr;
 }
 
-// Returns all earthquakes with exactly this magnitude
-vector<Earthquake> EarthquakeArray::searchByMagnitude(double magnitude) const {
-    vector<Earthquake> results;
-    for (const auto& eq : earthquakes) {
-        if (eq.magnitude == magnitude) {
-            results.push_back(eq);
-        }
-    }
-    return results;
-}
-
 // Returns all earthquakes with magnitude in [minMag, maxMag]
 vector<Earthquake> EarthquakeArray::rangeQueryByMagnitude(double minMag, double maxMag) const {
     vector<Earthquake> results;
