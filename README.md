@@ -71,7 +71,4 @@ Average of 10 runs, same inputs for every data structure.
 | **Range Query** (`[8.5, 9.0]`) | 322.9 us | 2.2 us | 2.1 us | 340.6 us | 1 match |
 | **Top-K Magnitudes** (`K = 5`) | 158,443.3 us | 12.1 us | 7.7 us | 8.6 us | Trees are already ordered by magnitude; the heap only checks a few candidates |
 
-<img width="482" height="135" alt="Screenshot 2026-12-07 193055" src="https://github.com/user-attachments/assets/d0bead66-acc5-4b4e-9869-44ca8e367e94" />
-
-
 *Benchmark times are reported in microseconds (us). Results reflect the tested dataset and implementation*
