@@ -25,6 +25,9 @@ public:
 	// Searches for an earthquake by its unique USGS ID (returns nullptr if not found)
     const Earthquake* searchById(const string& id) const;
 
+    // Returns all earthquakes with exactly this magnitude (checks every earthquake, O(n))
+    vector<Earthquake> searchByMagnitude(double magnitude) const;
+
     // Returns all earthquakes with magnitude in [minMag, maxMag]
     vector<Earthquake> rangeQueryByMagnitude(double minMag, double maxMag) const;
 

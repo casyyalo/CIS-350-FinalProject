@@ -73,6 +73,17 @@ const Earthquake* MaxHeap::searchById(const string& id) const {
 	return nullptr;
 }
 
+// checks every earthquake and keeps the ones with this exact magnitude
+vector<Earthquake> MaxHeap::searchByMagnitude(double magnitude) const {
+	vector<Earthquake> results;
+	for (const Earthquake& eq : heap) {
+		if (eq.magnitude == magnitude) {
+			results.push_back(eq);
+		}
+	}
+	return results;
+}
+
 // checks every earthquake and keeps the ones inside the range
 vector<Earthquake> MaxHeap::rangeQueryByMagnitude(double minMag, double maxMag) const {
 	vector<Earthquake> results;

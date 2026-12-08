@@ -147,7 +147,32 @@ const Earthquake* BST::searchById(Node* node, const string& id) const {
 	return searchById(node->right, id);
 }
 
-// range query 
+// search by magnitude
+
+vector<Earthquake> BST::searchByMagnitude(double magnitude) const {
+	vector<Earthquake> results;
+	searchByMagnitude(root, magnitude, results);
+	return results;
+}
+
+void BST::searchByMagnitude(Node* node, double magnitude, vector<Earthquake>& out) const {
+	if (node == nullptr) return;
+
+	if (magnitude < node->data.magnitude) {
+		searchByMagnitude(node->left, magnitude, out);   // all matches are on the left
+	}
+	else if (magnitude > node->data.magnitude) {
+		searchByMagnitude(node->right, magnitude, out);  // all matches are on the right
+	}
+	else {
+		// match: ties are ordered by id, so other matches can be on either side
+		searchByMagnitude(node->left, magnitude, out);
+		out.push_back(node->data);
+		searchByMagnitude(node->right, magnitude, out);
+	}
+}
+
+// range query
 
 vector<Earthquake> BST::rangeQueryByMagnitude(double minMag, double maxMag) const {
 	vector<Earthquake> results;
