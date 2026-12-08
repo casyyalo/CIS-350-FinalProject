@@ -14,9 +14,9 @@ Earthquake catalogs contain thousands of earthquake records that need to be stor
 **Project goal:** Evaluate how different data structures affect the efficiency of storing, searching, sorting, and retrieving earthquake records.
 
 ## Dataset
-Source: U.S. Geological Survey (USGS)
-Format: CSV
-Sample size: 4 batches totaling 58,919 earthquake records
+- Source: U.S. Geological Survey (USGS)
+- Format: CSV
+- Sample size: 4 batches totaling 58,919 earthquake records
 
 Each earthquake record its ID, time, magnitude, and location.
 
