@@ -249,6 +249,11 @@ void runDummyTests() {
     found = avl.searchById("test5");
     cout << "AVL:   "; if (found) printEarthquake(*found); else cout << "not found\n";
 
+    cout << "\n--- Unit Test: Search by Magnitude 4.5 (expect test3, test4 from all 4) ---" << endl;
+    cout << "Array " << array.searchByMagnitude(4.5).size() << ", BST " << bst.searchByMagnitude(4.5).size()
+         << ", AVL " << avl.searchByMagnitude(4.5).size() << ", Heap " << heap.searchByMagnitude(4.5).size() << endl;
+    printList(avl.searchByMagnitude(4.5));
+
     cout << "\n--- Unit Test: Magnitudes in [4.0, 6.0] ---" << endl;
     printList(avl.rangeQueryByMagnitude(4.0, 6.0));
 
@@ -333,11 +338,12 @@ int main() {
     do {
         cout << "\n==================== MENU =====================" << endl;
         cout << "1. Search Earthquake by ID" << endl;
-        cout << "2. Magnitude Range Query [minMag, maxMag]" << endl;
-        cout << "3. Top-K Highest Magnitude Earthquakes" << endl;
-        cout << "4. Add Earthquake" << endl;
-        cout << "5. Remove Earthquake" << endl;
-        cout << "6. Run Legacy Unit Tests (Small Dummy Data)" << endl;
+        cout << "2. Search Earthquakes by Magnitude" << endl;
+        cout << "3. Magnitude Range Query [minMag, maxMag]" << endl;
+        cout << "4. Top-K Highest Magnitude Earthquakes" << endl;
+        cout << "5. Add Earthquake" << endl;
+        cout << "6. Remove Earthquake" << endl;
+        cout << "7. Run Legacy Unit Tests (Small Dummy Data)" << endl;
         cout << "0. Exit" << endl;
         cout << "Enter choice: ";
         cin >> choice;
@@ -375,6 +381,34 @@ int main() {
             cout << "Heap Time:  " << duration<double, micro>(s8 - s7).count() << " us" << endl;
 
         } else if (choice == 2) {
+            double magnitude;
+            cout << "Enter magnitude (e.g., 4.5): ";
+            cin >> magnitude;
+
+            auto s1 = high_resolution_clock::now();
+            vector<Earthquake> resArray = eqArray.searchByMagnitude(magnitude);
+            auto s2 = high_resolution_clock::now();
+
+            auto s3 = high_resolution_clock::now();
+            vector<Earthquake> resBST = eqBST.searchByMagnitude(magnitude);
+            auto s4 = high_resolution_clock::now();
+
+            auto s5 = high_resolution_clock::now();
+            vector<Earthquake> resAVL = eqAVL.searchByMagnitude(magnitude);
+            auto s6 = high_resolution_clock::now();
+
+            auto s7 = high_resolution_clock::now();
+            vector<Earthquake> resHeap = eqHeap.searchByMagnitude(magnitude);
+            auto s8 = high_resolution_clock::now();
+
+            cout << "\n--- Search by Magnitude " << setprecision(2) << magnitude << " ("<< resAVL.size() << " matches) ---" << endl;
+            printList(resAVL, 10);
+            cout << "Array Time: " << duration<double, micro>(s2 - s1).count() << " us" << endl;
+            cout << "BST Time:   " << duration<double, micro>(s4 - s3).count() << " us" << endl;
+            cout << "AVL Time:   " << duration<double, micro>(s6 - s5).count() << " us" << endl;
+            cout << "Heap Time:  " << duration<double, micro>(s8 - s7).count() << " us" << endl;
+
+        } else if (choice == 3) {
             double minMag, maxMag;
             cout << "Enter minimum magnitude: ";
             cin >> minMag;
@@ -404,7 +438,7 @@ int main() {
             cout << "AVL Time:   " << duration<double, micro>(s6 - s5).count() << " us" << endl;
             cout << "Heap Time:  " << duration<double, micro>(s8 - s7).count() << " us" << endl;
 
-        } else if (choice == 3) {
+        } else if (choice == 4) {
             int k;
             cout << "Enter K (number of top earthquakes): ";
             cin >> k;
@@ -432,7 +466,7 @@ int main() {
             cout << "AVL Time:   " << duration<double, micro>(s6 - s5).count() << " us" << endl;
             cout << "Heap Time:  " << duration<double, micro>(s8 - s7).count() << " us" << endl;
 
-        } else if (choice == 4) {
+        } else if (choice == 5) {
             cin.ignore(numeric_limits<streamsize>::max(), '\n'); // clear the leftover newline
 
             Earthquake eq;
@@ -511,7 +545,7 @@ int main() {
             cout << "AVL Time:   " << duration<double, micro>(s4 - s3).count() << " us" << endl;
             cout << "Heap Time:  " << duration<double, micro>(s5 - s4).count() << " us" << endl;
 
-        } else if (choice == 5) {
+        } else if (choice == 6) {
             cin.ignore(numeric_limits<streamsize>::max(), '\n'); // clear the leftover newline
 
             string id = readLine("Enter the ID of the earthquake to remove: ");
@@ -569,7 +603,7 @@ int main() {
             if (!removedFromFile) {
                 cout << "Note: it was only removed for this run. It is in an original batch file," << " so it will be loaded again next time (use option 2 to delete it permanently)." << endl;
             }
-        } else if (choice == 6) {
+        } else if (choice == 7) {
             runDummyTests();
         }
     } while (choice != 0);

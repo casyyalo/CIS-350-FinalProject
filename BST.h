@@ -42,6 +42,7 @@ protected:
 	Node* minNode(Node* node) const;
 	Node* search(Node* node, double magnitude, const string& id) const;
 	const Earthquake* searchById(Node* node, const string& id) const;
+	void searchByMagnitude(Node* node, double magnitude, vector<Earthquake>& out) const;
 	void rangeQuery(Node* node, double minMag, double maxMag, vector<Earthquake>& out) const;
 	void topK(Node* node, int k, vector<Earthquake>& out) const;
 	void inOrder(Node* node, vector<Earthquake>& out) const;
@@ -73,6 +74,10 @@ public:
 
 	// lookup by id only - id is not the key, so this visits every node, O(n)
 	const Earthquake* searchById(const string& id) const;
+
+	// returns every earthquake with exactly this magnitude (sorted by id)
+	// magnitude is the key, so only one path down the tree is followed, O(h + m)
+	vector<Earthquake> searchByMagnitude(double magnitude) const;
 
 	// returns all earthquakes with magnitude in [minMag, maxMag], sorted ascending
 	vector<Earthquake> rangeQueryByMagnitude(double minMag, double maxMag) const;
